@@ -78,9 +78,11 @@ defmodule NostrBot.Moltbook.Submolts do
     params =
       opts
       |> Keyword.take([:sort])
+      |> Keyword.put(:submolt, name)
+      |> Keyword.put_new(:sort, "new")
       |> Enum.map(fn {k, v} -> {k, to_string(v)} end)
 
-    Client.get(account, "/submolts/#{name}/feed", params)
+    Client.get(account, "/posts", params)
   end
 
   @doc """

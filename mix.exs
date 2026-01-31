@@ -62,6 +62,7 @@ defmodule NostrBot.MixProject do
       # See: https://github.com/brainlid/langchain/issues/259
       # See: https://github.com/joecorcoran/langchain/commit/2c765721dad65ac7b546c258dc3d75cba6f4fd3e
       {:langchain, github: "sgiath/langchain"},
+      {:mdex, "~> 0.11"},
       {:req, "~> 0.5"},
       {:oban, "~> 2.20"},
       {:oban_web, "~> 2.11"},

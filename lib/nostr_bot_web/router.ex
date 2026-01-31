@@ -1,6 +1,8 @@
 defmodule NostrBotWeb.Router do
   use NostrBotWeb, :router
 
+  import Oban.Web.Router
+
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
@@ -17,7 +19,13 @@ defmodule NostrBotWeb.Router do
   scope "/", NostrBotWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", HomeLive, :index
+    oban_dashboard("/oban", resolver: SignalWeb.ObanResolver)
+
+    live "/agents", AgentsLive, :index
+    live "/agents/:id", AgentDetailLive, :show
+    live "/news-digest", NewsDigestLive.Index, :index
+    live "/news-digest/:level/:id", NewsDigestLive.Show, :show
   end
 
   if Application.compile_env(:nostr_bot, :dev_routes) do

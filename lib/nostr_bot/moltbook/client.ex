@@ -126,6 +126,7 @@ defmodule NostrBot.Moltbook.Client do
       opts
       |> Keyword.put(:method, method)
       |> Keyword.put(:url, url)
+      |> Keyword.put(:retry, false)
       |> maybe_add_auth(account)
 
     case Req.request(opts) do

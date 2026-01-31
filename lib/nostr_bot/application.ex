@@ -12,6 +12,7 @@ defmodule NostrBot.Application do
        repos: Application.fetch_env!(:nostr_bot, :ecto_repos), skip: skip_migrations?()},
       {DNSCluster, query: Application.get_env(:nostr_bot, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: NostrBot.PubSub},
+      {Oban, Application.fetch_env!(:nostr_bot, Oban)},
       NostrBotWeb.Endpoint
     ]
 
